@@ -273,6 +273,90 @@
                 display: none;
             }
         }
+
+        .invitation {
+            text-align: center;
+            margin: 30px 0 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .invitation h2 {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+        }
+
+        .invitation p {
+            color: white;
+            margin: 0 0 16px;
+        }
+
+        .invitation-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0 0 20px;
+        }
+
+        .invitation-actions .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            min-height: 44px;
+            box-sizing: border-box;
+        }
+
+        .invitation-workshop-link {
+            color: #ffffff;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .invitation-workshop-link:hover {
+            color: #ffffff;
+        }
+
+        .invitation p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Padding i.p.v. margin, zodat het blok boven de vaste navigatie blijft */
+        .container {
+            margin-bottom: 0;
+            padding-bottom: 130px;
+        }
+
+        html {
+            scroll-padding-bottom: 140px;
+        }
+
+        .invitation {
+            scroll-margin-bottom: 140px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin-bottom: 0;
+                padding-bottom: 160px;
+            }
+
+            .invitation-actions {
+                flex-direction: column;
+                align-items: stretch;
+                max-width: 240px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .invitation-actions .action-button {
+                padding: 12px 18px;
+                font-size: 1em;
+            }
+        }
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#4d6a66">
@@ -318,6 +402,27 @@
                 Extra Hulp Nodig?
                 <span class="tooltip-text">Klik hier voor professionele hulp en extra tips</span>
             </button>
+
+            <section class="invitation" aria-labelledby="invitationHeading">
+                <h2 id="invitationHeading">Wil je meer ontdekken over EFT?</h2>
+                <p>Ik bied een gratis, vrijblijvend telefonisch kennismakingsgesprek van ongeveer 30 minuten. Samen kijken we of EFT jou kan helpen.</p>
+                <div class="invitation-actions">
+                    <a href="https://wa.me/31622400995?text=Hoi%20Paula%2C%20ik%20heb%20een%20vraag%20over%20EFT%20coaching" class="action-button">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        WhatsApp
+                    </a>
+                    <a href="tel:0622400995" class="action-button">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        Bellen
+                    </a>
+                    <a href="mailto:info@paulasangers.nl?subject=Vraag%20over%20EFT%20coaching" class="action-button">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        E-mail
+                    </a>
+                </div>
+                <p>Je kunt ook meedoen aan de workshop &lsquo;Stress leren loslaten met EFT&rsquo;, in Vaassen of online via Teams.</p>
+                <p><a href="https://www.paulasangers.nl/workshop" class="invitation-workshop-link">Meer over de workshop</a></p>
+            </section>
         </div>
     </div>
 
