@@ -273,6 +273,86 @@
             height: 100%;
         }
 
+        /* Weggeefactie Instagram (zichtbaar t/m 15 december 2026) */
+        .giveaway-banner {
+            position: relative;
+            background: #ffffff;
+            color: var(--text-color);
+            border-radius: 15px;
+            padding: 18px 20px;
+            margin: 0 0 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(26, 44, 40, 0.15);
+        }
+
+        .giveaway-banner[hidden] {
+            display: none !important;
+        }
+
+        .giveaway-banner h2 {
+            margin: 0 0 8px;
+            padding: 0 28px;
+            font-size: 1.25em;
+            color: var(--primary-color);
+        }
+
+        .giveaway-banner p {
+            margin: 0 0 14px;
+            font-size: 0.98em;
+            line-height: 1.5;
+        }
+
+        .giveaway-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            box-sizing: border-box;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: #ffffff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .giveaway-link:hover {
+            background: var(--hover-color);
+        }
+
+        .giveaway-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--primary-color);
+            font-size: 1.5em;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .giveaway-close:hover {
+            background: #e3ecea;
+        }
+
+        @media (max-width: 480px) {
+            .giveaway-banner {
+                padding: 14px 14px;
+                margin-bottom: 6px;
+            }
+
+            .giveaway-banner h2 {
+                font-size: 1.15em;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .menu-item, .nav-button {
                 transition: none;
@@ -320,7 +400,17 @@
     </script>
     
     <div class="container">
+        <aside class="giveaway-banner" id="weggeefactie" hidden aria-labelledby="weggeefactie-titel">
+            <button type="button" class="giveaway-close" id="weggeefactie-sluiten" aria-label="Melding sluiten">&times;</button>
+            <h2 id="weggeefactie-titel">🎁 Win een gratis EFT-workshop!</h2>
+            <p>Ik heb inmiddels 15 workshops gegeven en dat vier ik door een gratis plek weg te geven in mijn basisworkshop &lsquo;Stress leren loslaten&rsquo; (online of fysiek). Meedoen? Reageer met &lsquo;WORKSHOP&rsquo; onder mijn Instagram-post of stuur me een DM. Op 15 december 2026 maak ik de winnaar bekend.</p>
+            <a href="https://www.instagram.com/p/DgakHrGgs4R/" class="giveaway-link" target="_blank" rel="noopener">
+                <i class="fab fa-instagram" aria-hidden="true"></i> Naar de Instagram-post
+            </a>
+        </aside>
+
         <img src="logo/logo-avatar-zonderbg.png" alt="EFT met Paula logo" class="header-image pulse" fetchpriority="high">
+
         <div class="intro">
             <h1>Welkom bij EFT met Paula</h1>
             <p>Ontdek de kracht van EFT (Emotional Freedom Techniques) en leer hoe je zelf emotionele en fysieke spanning kunt verminderen. Deze app begeleidt je stap voor stap door de EFT-techniek, zodat je direct aan de slag kunt.</p>
@@ -379,5 +469,41 @@
             <i class="fas fa-question-circle" aria-hidden="true"></i>
         </a>
     </div>
+    <script>
+    // Weggeefactie: alleen tonen t/m 15 december 2026 (Nederlandse tijd), daarna automatisch verborgen
+    (function () {
+        var banner = document.getElementById('weggeefactie');
+        if (!banner) return;
+        var SLEUTEL = 'weggeefactie-2026-12-gesloten';
+        var LAATSTE_DAG = '2026-12-15'; // t/m deze dag (Europe/Amsterdam) zichtbaar
+
+        function vandaagInNederland() {
+            try {
+                // en-CA geeft JJJJ-MM-DD
+                return new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'
+                }).format(new Date());
+            } catch (e) {
+                var d = new Date();
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+        }
+
+        var gesloten = false;
+        try { gesloten = localStorage.getItem(SLEUTEL) === 'ja'; } catch (e) {}
+
+        if (!gesloten && vandaagInNederland() <= LAATSTE_DAG) {
+            banner.hidden = false;
+        }
+
+        var knop = document.getElementById('weggeefactie-sluiten');
+        if (knop) {
+            knop.addEventListener('click', function () {
+                banner.hidden = true;
+                try { localStorage.setItem(SLEUTEL, 'ja'); } catch (e) {}
+            });
+        }
+    })();
+    </script>
 </body>
 </html> 
